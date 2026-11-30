@@ -138,3 +138,59 @@ footer { height: 110px; display: flex; align-items: center; justify-content: spa
   .section { padding: 86px 20px; }.about-grid h2, .work h2, .skills h2, .contact h2 { font-size: 42px; }.stats { margin-top: 55px; }.stats strong { font-size: 29px; }.stats div { min-height: 110px; padding-left: 16px; }.work-heading { display: block; }.work-heading > p { margin-top: 20px; }.project-featured .project-preview, .project-preview { height: 300px; }.preview-browser { width: 88%; height: 76%; }.restaurant-preview strong { font-size: 30px; }.store-preview strong { font-size: 28px; }.store-item { width: 100px; height: 150px; }.phone-preview { width: 170px; height: 260px; }.skill-list div { grid-template-columns: 38px 120px 1fr; }.skill-list p { font-size: 11px; }.contact-link { font-size: 13px; } footer { height: 130px; flex-wrap: wrap; }.back-top { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.ticker-track { animation: none; }.orb { animation: none; }.reveal { opacity: 1; transform: none; transition: none; } }
+
+/* Depth, ambient motion, and interactive perspective */
+.hero { isolation: isolate; }
+.hero > :not(.particle-field) { z-index: 1; }
+.particle-field { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .8; }
+.hero-art { perspective: 1100px; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.orb { position: relative; z-index: 1; transform-style: preserve-3d; box-shadow: 0 0 100px rgba(120,189,181,.24), inset -34px -38px 70px rgba(0,0,0,.42), inset 12px 10px 24px rgba(233,255,248,.18); }
+.orb::before, .orb::after { content: ""; position: absolute; inset: 5%; border-radius: inherit; pointer-events: none; }
+.orb::before { background: repeating-linear-gradient(165deg, transparent 0 12px, rgba(220,255,245,.055) 13px, transparent 14px 25px); mask-image: radial-gradient(ellipse at 38% 35%, #000 0, transparent 70%); }
+.orb::after { inset: -11%; border: 1px solid rgba(151,230,218,.17); transform: translateZ(-12px) rotateY(68deg); box-shadow: 0 0 28px rgba(120,189,181,.1); }
+.orb-highlight { position: absolute; z-index: 2; top: 13%; left: 18%; width: 34%; height: 18%; border-radius: 50%; background: rgba(235,255,251,.44); filter: blur(20px); transform: rotate(-35deg) translateZ(30px); }
+.orb-continent { position: absolute; z-index: 1; display: block; border: 1px solid rgba(190,255,239,.16); border-radius: 50%; filter: blur(.4px); }
+.continent-one { width: 38%; height: 17%; top: 34%; left: 13%; transform: rotate(-28deg) translateZ(24px); }
+.continent-two { width: 26%; height: 12%; right: 12%; bottom: 30%; transform: rotate(38deg) translateZ(20px); }
+.orbit { transform-style: preserve-3d; animation: orbit-drift 14s ease-in-out infinite alternate; }
+.orbit-b { animation-duration: 18s; animation-direction: alternate-reverse; }
+.code-card, .floating-tag { transform-style: preserve-3d; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.code-card { transform: rotate(-4deg) translateZ(55px); animation: card-float 6s ease-in-out infinite; }
+.tag-one { transform: rotate(5deg) translateZ(70px); animation: tag-float 5s ease-in-out infinite; }
+.tag-two { transform: rotate(-3deg) translateZ(45px); animation: tag-float 6.5s ease-in-out infinite reverse; }
+.hero-art.is-tilting .orb { animation-play-state: paused; }
+.button, .nav-cta, .theme-toggle, .project-link, .contact-link { transition: transform .25s ease, box-shadow .25s ease, color .25s ease, background .25s ease; }
+.button-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(120,189,181,.24); }
+.theme-toggle:hover { transform: rotate(24deg); }
+.projects { perspective: 1400px; }
+.project { position: relative; transform-style: preserve-3d; will-change: transform; transition: opacity .7s ease, transform .2s ease-out; }
+.project.is-visible { transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+.project-preview { transform-style: preserve-3d; box-shadow: 0 16px 42px rgba(0,0,0,.12); }
+.project-preview::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--shine-x,50%) var(--shine-y,50%), rgba(255,255,255,.25), transparent 38%); transition: opacity .25s; }
+.project-preview:hover::after { opacity: 1; }
+.preview-browser, .phone-preview, .store-preview { transform: translateZ(26px) rotate(-2deg); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+.phone-preview { transform: translateZ(36px) rotate(5deg); }
+.store-preview { transform: translateZ(25px); box-shadow: 0 28px 55px rgba(0,0,0,.18); }
+.project-preview:hover .preview-browser { transform: translateZ(42px) rotate(0) scale(1.025); box-shadow: 0 42px 85px rgba(0,0,0,.3); }
+.project-preview:hover .phone-preview { transform: translateZ(48px) rotate(1deg) scale(1.03); }
+.project-preview:hover .store-preview { transform: translateZ(40px) scale(1.025); }
+.project-info { transition: transform .35s ease; }
+.project:hover .project-info { transform: translateZ(12px); }
+.project-link:hover, .contact-link:hover { color: var(--text); transform: translateY(-2px); }
+.stats div { transition: background .3s ease, transform .3s ease; }
+.stats div:hover { z-index: 1; background: var(--surface); transform: translateY(-5px); }
+.skill-list div { transition: padding .25s ease, background .25s ease; }
+.skill-list div:hover { padding-left: 12px; background: linear-gradient(90deg, rgba(120,189,181,.07), transparent); }
+@keyframes orbit-drift { from { rotate: -5deg; } to { rotate: 8deg; } }
+@keyframes card-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes tag-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+@media (max-width: 900px) {
+  .project.is-visible { transform: none; }
+  .project-preview::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .code-card, .floating-tag { animation: none; }
+  .hero-art, .project, .preview-browser, .phone-preview, .store-preview { transition: none; transform: none; }
+  .project-preview::after { display: none; }
+}
